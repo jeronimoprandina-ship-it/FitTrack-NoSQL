@@ -1,96 +1,385 @@
 [
   {
-    "nombre": "Lucas Gómez",
-    "edad": 28,
-    "plan": "Musculación",
+    "_id": 1,
+    "dni": "40123456",
+    "nombre_completo": "Jerónimo Martínez",
+    "email": "jero.martinez@email.com",
+    "telefono": "+542614556677",
+    "fecha_alta": "2026-01-15T09:00:00Z",
     "cuotaAlDia": true,
-    "visitasMes": 12,
-    "actividades": ["Musculación", "Funcional"],
-    "contacto": { "telefono": "261111222", "email": "lucas@gmail.com" }
+    "membresia_actual": {
+      "tipo_plan": "PASE_LIBRE_MUSCULACION",
+      "fecha_inicio": "2026-08-01",
+      "fecha_vencimiento": "2026-09-01",
+      "estado": "ACTIVO"
+    },
+    "rutina_activa": {
+      "nombre_plan": "Hipertrofia - Frecuencia 4",
+      "profesional_asignado": "Prof. Lucas Gómez",
+      "fecha_actualizacion": "2026-08-05",
+      "dias_entrenamiento": [
+        {
+          "dia": "Lunes",
+          "grupo_muscular": "Pecho y Tríceps",
+          "ejercicios": [
+            {
+              "ejercicio_id": 101,
+              "nombre": "Press de Banca Plano",
+              "series": 4,
+              "repeticiones": "8-10",
+              "descanso_segundos": 90,
+              "peso_sugerido_kg": 70
+            },
+            {
+              "ejercicio_id": 102,
+              "nombre": "Press Francés con Barra W",
+              "series": 3,
+              "repeticiones": "12",
+              "descanso_segundos": 60,
+              "peso_sugerido_kg": 25
+            }
+          ]
+        },
+        {
+          "dia": "Miércoles",
+          "grupo_muscular": "Espalda y Bíceps",
+          "ejercicios": [
+            {
+              "ejercicio_id": 103,
+              "nombre": "Dominadas Pronas",
+              "series": 4,
+              "repeticiones": "Al fallo",
+              "descanso_segundos": 120,
+              "peso_sugerido_kg": 0
+            }
+          ]
+        }
+      ]
+    }
   },
   {
-    "nombre": "Sofía Martínez",
-    "edad": 22,
-    "plan": "Crossfit",
+    "_id": 2,
+    "dni": "39876543",
+    "nombre_completo": "Camila Herrera",
+    "email": "camila.herrera@email.com",
+    "telefono": "+542614889900",
+    "fecha_alta": "2026-02-10T10:30:00Z",
     "cuotaAlDia": true,
-    "visitasMes": 15,
-    "actividades": ["Crossfit", "Spinning"],
-    "contacto": { "telefono": "261222333", "email": "sofia@gmail.com" }
+    "membresia_actual": {
+      "tipo_plan": "FULL_MUSCULACION_CLASES",
+      "fecha_inicio": "2026-08-03",
+      "fecha_vencimiento": "2026-09-03",
+      "estado": "ACTIVO"
+    },
+    "rutina_activa": {
+      "nombre_plan": "Fuerza y Funcional - Frecuencia 3",
+      "profesional_asignado": "Prof. Sofía Martínez",
+      "fecha_actualizacion": "2026-08-06",
+      "dias_entrenamiento": [
+        {
+          "dia": "Martes",
+          "grupo_muscular": "Piernas y Glúteos",
+          "ejercicios": [
+            {
+              "ejercicio_id": 104,
+              "nombre": "Sentadilla con Barra",
+              "series": 4,
+              "repeticiones": "6-8",
+              "descanso_segundos": 120,
+              "peso_sugerido_kg": 65
+            }
+          ]
+        }
+      ]
+    }
   },
   {
-    "nombre": "Mateo Fernández",
-    "edad": 35,
-    "plan": "Spinning",
+    "_id": 3,
+    "dni": "41222333",
+    "nombre_completo": "Franco Morales",
+    "email": "franco.morales@email.com",
+    "telefono": "+542614332211",
+    "fecha_alta": "2026-03-01T14:00:00Z",
     "cuotaAlDia": false,
-    "visitasMes": 4,
-    "actividades": ["Spinning"],
-    "contacto": { "telefono": "261333444", "email": "mateo@gmail.com" }
+    "membresia_actual": {
+      "tipo_plan": "PASE_LIBRE_MUSCULACION",
+      "fecha_inicio": "2026-06-15",
+      "fecha_vencimiento": "2026-07-15",
+      "estado": "VENCIDO"
+    },
+    "rutina_activa": {
+      "nombre_plan": "Acondicionamiento Base",
+      "profesional_asignado": "Prof. Lucas Gómez",
+      "fecha_actualizacion": "2026-06-16",
+      "dias_entrenamiento": [
+        {
+          "dia": "Lunes",
+          "grupo_muscular": "Full Body",
+          "ejercicios": [
+            {
+              "ejercicio_id": 101,
+              "nombre": "Press de Banca Plano",
+              "series": 3,
+              "repeticiones": "10-12",
+              "descanso_segundos": 75,
+              "peso_sugerido_kg": 50
+            }
+          ]
+        }
+      ]
+    }
   },
   {
-    "nombre": "Valentina Rossi",
-    "edad": 19,
-    "plan": "Musculación",
+    "_id": 4,
+    "dni": "42555666",
+    "nombre_completo": "Agustina Quiroga",
+    "email": "agustina.quiroga@email.com",
+    "telefono": "+542614991122",
+    "fecha_alta": "2026-04-12T08:45:00Z",
     "cuotaAlDia": true,
-    "visitasMes": 20,
-    "actividades": ["Musculación", "Spinning"],
-    "contacto": { "telefono": "261444555", "email": "valentina@gmail.com" },
-    "aptoMedicoVencimiento": "2026-12-31"
+    "membresia_actual": {
+      "tipo_plan": "FULL_MUSCULACION_CLASES",
+      "fecha_inicio": "2026-08-05",
+      "fecha_vencimiento": "2026-09-05",
+      "estado": "ACTIVO"
+    },
+    "rutina_activa": {
+      "nombre_plan": "Hipertrofia Superior e Inferior",
+      "profesional_asignado": "Prof. Sofía Martínez",
+      "fecha_actualizacion": "2026-08-07",
+      "dias_entrenamiento": [
+        {
+          "dia": "Jueves",
+          "grupo_muscular": "Hombros y Core",
+          "ejercicios": [
+            {
+              "ejercicio_id": 102,
+              "nombre": "Press Francés con Barra W",
+              "series": 3,
+              "repeticiones": "12-15",
+              "descanso_segundos": 60,
+              "peso_sugerido_kg": 20
+            }
+          ]
+        }
+      ]
+    }
   },
   {
-    "nombre": "Joaquín Silva",
-    "edad": 30,
-    "plan": "Crossfit",
+    "_id": 5,
+    "dni": "38777888",
+    "nombre_completo": "Bautista Sosa",
+    "email": "bautista.sosa@email.com",
+    "telefono": "+542614776655",
+    "fecha_alta": "2026-05-20T17:15:00Z",
     "cuotaAlDia": false,
-    "visitasMes": 2,
-    "actividades": ["Crossfit"],
-    "contacto": { "telefono": "261555666", "email": "joaquin@gmail.com" }
+    "membresia_actual": {
+      "tipo_plan": "BASICO_MUSCULACION",
+      "fecha_inicio": "2026-07-01",
+      "fecha_vencimiento": "2026-08-01",
+      "estado": "VENCIDO"
+    },
+    "rutina_activa": {
+      "nombre_plan": "Iniciación al Gimnasio",
+      "profesional_asignado": "Prof. Lucas Gómez",
+      "fecha_actualizacion": "2026-07-02",
+      "dias_entrenamiento": [
+        {
+          "dia": "Viernes",
+          "grupo_muscular": "Espalda y Brazos",
+          "ejercicios": [
+            {
+              "ejercicio_id": 103,
+              "nombre": "Dominadas Pronas",
+              "series": 3,
+              "repeticiones": "6-8",
+              "descanso_segundos": 90,
+              "peso_sugerido_kg": 0
+            }
+          ]
+        }
+      ]
+    }
   },
   {
-    "nombre": "Camila López",
-    "edad": 26,
-    "plan": "Spinning",
+    "_id": 6,
+    "dni": "43111222",
+    "nombre_completo": "Julieta Castro",
+    "email": "julieta.castro@email.com",
+    "telefono": "+542614665544",
+    "fecha_alta": "2026-06-03T11:20:00Z",
     "cuotaAlDia": true,
-    "visitasMes": 10,
-    "actividades": ["Spinning", "Musculación"],
-    "contacto": { "telefono": "261666777", "email": "camila@gmail.com" },
-    "aptoMedicoVencimiento": "2027-01-15",
-    "casilleroAsignado": 104
+    "membresia_actual": {
+      "tipo_plan": "PASE_LIBRE_MUSCULACION",
+      "fecha_inicio": "2026-08-02",
+      "fecha_vencimiento": "2026-09-02",
+      "estado": "ACTIVO"
+    },
+    "rutina_activa": {
+      "nombre_plan": "Hipertrofia - Frecuencia 4",
+      "profesional_asignado": "Prof. Lucas Gómez",
+      "fecha_actualizacion": "2026-08-04",
+      "dias_entrenamiento": [
+        {
+          "dia": "Lunes",
+          "grupo_muscular": "Pecho y Tríceps",
+          "ejercicios": [
+            {
+              "ejercicio_id": 101,
+              "nombre": "Press de Banca Plano",
+              "series": 4,
+              "repeticiones": "8-10",
+              "descanso_segundos": 90,
+              "peso_sugerido_kg": 55
+            }
+          ]
+        }
+      ]
+    }
   },
   {
-    "nombre": "Nicolás Benítez",
-    "edad": 42,
-    "plan": "Musculación",
+    "_id": 7,
+    "dni": "37444555",
+    "nombre_completo": "Emiliano Paz",
+    "email": "emiliano.paz@email.com",
+    "telefono": "+542614221100",
+    "fecha_alta": "2026-01-28T16:00:00Z",
     "cuotaAlDia": false,
-    "visitasMes": 0,
-    "actividades": ["Musculación"],
-    "contacto": { "telefono": "261777888", "email": "nicolas@gmail.com" }
+    "membresia_actual": {
+      "tipo_plan": "FULL_MUSCULACION_CLASES",
+      "fecha_inicio": "2026-05-10",
+      "fecha_vencimiento": "2026-06-10",
+      "estado": "SUSPENDIDO"
+    },
+    "rutina_activa": {
+      "nombre_plan": "Movilidad y Fuerza",
+      "profesional_asignado": "Prof. Sofía Martínez",
+      "fecha_actualizacion": "2026-05-12",
+      "dias_entrenamiento": [
+        {
+          "dia": "Martes",
+          "grupo_muscular": "Piernas",
+          "ejercicios": [
+            {
+              "ejercicio_id": 104,
+              "nombre": "Sentadilla con Barra",
+              "series": 3,
+              "repeticiones": "10",
+              "descanso_segundos": 90,
+              "peso_sugerido_kg": 60
+            }
+          ]
+        }
+      ]
+    }
   },
   {
-    "nombre": "Lola Romero",
-    "edad": 24,
-    "plan": "Crossfit",
+    "_id": 8,
+    "dni": "40999888",
+    "nombre_completo": "Micaela Bustos",
+    "email": "micaela.bustos@email.com",
+    "telefono": "+542614554433",
+    "fecha_alta": "2026-04-25T12:10:00Z",
     "cuotaAlDia": true,
-    "visitasMes": 18,
-    "actividades": ["Crossfit", "Musculación", "Spinning"],
-    "contacto": { "telefono": "261888999", "email": "lola@gmail.com" },
-    "casilleroAsignado": 108
+    "membresia_actual": {
+      "tipo_plan": "FULL_MUSCULACION_CLASES",
+      "fecha_inicio": "2026-08-06",
+      "fecha_vencimiento": "2026-09-06",
+      "estado": "ACTIVO"
+    },
+    "rutina_activa": {
+      "nombre_plan": "Fuerza y Funcional - Frecuencia 3",
+      "profesional_asignado": "Prof. Sofía Martínez",
+      "fecha_actualizacion": "2026-08-08",
+      "dias_entrenamiento": [
+        {
+          "dia": "Miércoles",
+          "grupo_muscular": "Espalda y Bíceps",
+          "ejercicios": [
+            {
+              "ejercicio_id": 103,
+              "nombre": "Dominadas Pronas",
+              "series": 4,
+              "repeticiones": "8-10",
+              "descanso_segundos": 90,
+              "peso_sugerido_kg": 0
+            }
+          ]
+        }
+      ]
+    }
   },
   {
-    "nombre": "Tomás Acosta",
-    "edad": 31,
-    "plan": "Spinning",
+    "_id": 9,
+    "dni": "36555444",
+    "nombre_completo": "Ramiro Ibáñez",
+    "email": "ramiro.ibanez@email.com",
+    "telefono": "+542614887766",
+    "fecha_alta": "2026-07-02T09:30:00Z",
     "cuotaAlDia": true,
-    "visitasMes": 8,
-    "actividades": ["Spinning"],
-    "contacto": { "telefono": "261999000", "email": "tomas@gmail.com" }
+    "membresia_actual": {
+      "tipo_plan": "PASE_LIBRE_MUSCULACION",
+      "fecha_inicio": "2026-08-01",
+      "fecha_vencimiento": "2026-09-01",
+      "estado": "ACTIVO"
+    },
+    "rutina_activa": {
+      "nombre_plan": "Hipertrofia - Frecuencia 4",
+      "profesional_asignado": "Prof. Lucas Gómez",
+      "fecha_actualizacion": "2026-08-03",
+      "dias_entrenamiento": [
+        {
+          "dia": "Lunes",
+          "grupo_muscular": "Pecho y Tríceps",
+          "ejercicios": [
+            {
+              "ejercicio_id": 101,
+              "nombre": "Press de Banca Plano",
+              "series": 4,
+              "repeticiones": "8",
+              "descanso_segundos": 90,
+              "peso_sugerido_kg": 80
+            }
+          ]
+        }
+      ]
+    }
   },
   {
-    "nombre": "Martina Díaz",
-    "edad": 27,
-    "plan": "Prueba",
+    "_id": 10,
+    "dni": "44000111",
+    "nombre_completo": "Florencia Navarro",
+    "email": "florencia.navarro@email.com",
+    "telefono": "+542614112233",
+    "fecha_alta": "2026-08-01T15:00:00Z",
     "cuotaAlDia": false,
-    "visitasMes": 1,
-    "actividades": ["Musculación"],
-    "contacto": { "telefono": "261000111", "email": "martina@gmail.com" }
+    "membresia_actual": {
+      "tipo_plan": "PASE_PRUEBA",
+      "fecha_inicio": "2026-08-01",
+      "fecha_vencimiento": "2026-08-08",
+      "estado": "PRUEBA"
+    },
+    "rutina_activa": {
+      "nombre_plan": "Evaluación Inicial",
+      "profesional_asignado": "Prof. Sofía Martínez",
+      "fecha_actualizacion": "2026-08-01",
+      "dias_entrenamiento": [
+        {
+          "dia": "Viernes",
+          "grupo_muscular": "General",
+          "ejercicios": [
+            {
+              "ejercicio_id": 102,
+              "nombre": "Press Francés con Barra W",
+              "series": 2,
+              "repeticiones": "12",
+              "descanso_segundos": 60,
+              "peso_sugerido_kg": 15
+            }
+          ]
+        }
+      ]
+    }
   }
 ]
+  
