@@ -1,71 +1,79 @@
-// 1. Iniciar la sesión de cliente y definir opciones de transacción
-const session = db.getMongo().startSession();
+use("fittrack");
 
-// Opciones de consistencia ACID estricta
-session.startTransaction({
-  readConcern: { level: "snapshot" },
-  writeConcern: { w: "majority" }
-});
+function procesarRenovacionMensual(datos) {
+  const session = db.getMongo().startSession();
 
-try {
-  const sociosColl = session.getDatabase("fittrack").socios;
-  const pagosColl = session.getDatabase("fittrack").pagos;
-
-  // Datos de la renovación mensual procesada por el Administrador
-  const nombreSocio = "Mateo Fernández";
-  const nuevoPlan = "Pase Mensual - 3 Días por Semana";
-  const modalidad = "3 días por semana";
-  const montoPagado = 15000;
-  const fechaHoy = "2026-10-19";
-  const fechaVencimiento = "2026-11-19"; // Vencimiento exacto a 1 mes
-
-  // ------------------------------------------------------------
-  // PASO A: Actualizar el plan mensual, días y cuota del socio
-  // ------------------------------------------------------------
-  const resultadoSocio = sociosColl.updateOne(
-    { nombre: nombreSocio },
-    {
-      $set: {
-        plan: nuevoPlan,
-        frecuenciaEntrenamiento: modalidad,
-        cuotaAlDia: true,
-        fechaUltimoPago: fechaHoy,
-        fechaVencimiento: fechaVencimiento
-      }
-    }
-  );
-
-  // Validación de regla de negocio
-  if (resultadoSocio.matchedCount === 0) {
-    throw new Error(`El socio '${nombreSocio}' no existe en la base de datos.`);
-  }
-
-  // ------------------------------------------------------------
-  // PASO B: Registrar el comprobante de pago en la colección pagos
-  // ------------------------------------------------------------
-  pagosColl.insertOne({
-    socio: nombreSocio,
-    monto: montoPagado,
-    planAdquirido: nuevoPlan,
-    modalidad: modalidad,
-    duracion: "1 Mes",
-    fechaPago: fechaHoy,
-    emitidoPor: "Admin_Gimnasio",
-    estado: "APROBADO"
+  session.startTransaction({
+    readConcern: { level: "snapshot" },
+    writeConcern: { w: "majority" }
   });
 
-  // ------------------------------------------------------------
-  // PASO C: Confirmar Transacción (COMMIT) - Escenario de Éxito
-  // ------------------------------------------------------------
-  session.commitTransaction();
-  print("✅ Transacción completada: Membresía mensual activada y pago registrado correctamente.");
+  try {
+    const fittrackDb = session.getDatabase("fittrack");
+    const sociosColl = fittrackDb.socios;
+    const pagosColl = fittrackDb.pagos;
 
-} catch (error) {
-  // ------------------------------------------------------------
-  // PASO D: Cancelar Transacción (ROLLBACK) - Escenario de Fallo
-  // ------------------------------------------------------------
-  session.abortTransaction();
-  print("❌ Transacción abortada (Rollback ejecutado). Motivo: " + error.message);
-} finally {
-  session.endSession();
+    const filtroSocio = datos.nombre_completo
+      ? { nombre_completo: datos.nombre_completo }
+      : { nombre: datos.nombre };
+
+    const resultadoSocio = sociosColl.updateOne(
+      filtroSocio,
+      {
+        $set: {
+          plan: datos.nuevoPlan,
+          frecuenciaEntrenamiento: datos.modalidad,
+          cuotaAlDia: true,
+          fechaUltimoPago: datos.fechaHoy,
+          fechaVencimiento: datos.fechaVencimiento
+        }
+      }
+    );
+
+    if (resultadoSocio.matchedCount === 0) {
+      const etiquetaSocio = datos.nombre_completo || datos.nombre;
+      throw new Error(`El socio '${etiquetaSocio}' no existe en la colección socios.`);
+    }
+
+    pagosColl.insertOne({
+      socio: datos.nombre_completo || datos.nombre,
+      monto: datos.montoPagado,
+      planAdquirido: datos.nuevoPlan,
+      modalidad: datos.modalidad,
+      duracion: "1 Mes",
+      fechaPago: datos.fechaHoy,
+      emitidoPor: "Admin_Gimnasio",
+      estado: "APROBADO"
+    });
+
+    session.commitTransaction();
+    print("✅ Transacción completada: Membresía mensual activada y pago registrado correctamente.");
+  } catch (error) {
+    session.abortTransaction();
+    print("❌ Transacción abortada (Rollback ejecutado). Motivo: " + error.message);
+  } finally {
+    session.endSession();
+  }
 }
+
+const configBase = {
+  nuevoPlan: "Pase Mensual - 3 Días por Semana",
+  modalidad: "3 días por semana",
+  montoPagado: 15000,
+  fechaHoy: "2026-12-09",
+  fechaVencimiento: "2027-01-09"
+};
+
+// 1. Escenario exitoso (COMMIT) - ajustá el nombre si en tu colección figura como "nombre"
+print("--- PRUEBA 1: TRANSACCIÓN COMPLETADA ---");
+procesarRenovacionMensual({
+  ...configBase,
+  nombre_completo: "Martín Ezequiel Gómez"
+});
+
+// 2. Escenario de fallo (ROLLBACK)
+print("--- PRUEBA 2: TRANSACCIÓN ABORTADA ---");
+procesarRenovacionMensual({
+  ...configBase,
+  nombre_completo: "Socio Inexistente 999"
+});
