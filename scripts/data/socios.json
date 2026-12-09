@@ -1,9 +1,4 @@
-use("fittrack");
 
-db.socios.deleteMany({});
-
-db.socios.insertMany([
-  {
     dni: "38451209",
     nombre_completo: "Martín Ezequiel Gómez",
     edad: 28,
@@ -163,7 +158,5 @@ db.socios.insertMany([
       objetivo: "Mantenimiento y estado físico"
     }
   }
-]);
 
-db.socios.countDocuments();
  
