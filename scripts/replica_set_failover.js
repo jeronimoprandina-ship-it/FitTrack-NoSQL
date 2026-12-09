@@ -1,32 +1,57 @@
-// 1. Conexión a la base de datos FitTrack del Replica Set
-const dbFitTrack = db.getSiblingDB("fittrack");
+const { MongoClient } = require("mongodb");
 
-print("🚀 Iniciando simulación de inserción continua para prueba de Failover en FitTrack...");
-print("ℹ️ Para probar la tolerancia a fallos, detenga el proceso del nodo Primario mientras corre este bucle.");
+const uri =
+  "mongodb://127.0.0.1:27017,127.0.0.1:27018/fittrack?replicaSet=rsFitTrack";
 
-let contador = 1;
+async function ejecutarFailover() {
+  const client = new MongoClient(uri, {
+    serverSelectionTimeoutMS: 5000
+  });
 
-// 2. Bucle de prueba de disponibilidad
-for (let i = 1; i <= 20; i++) {
+  let contador = 0;
+
   try {
-    dbFitTrack.logs_disponibilidad.insertOne({
-      pruebaId: contador,
-      evento: "Monitoreo de latencia y escritura en alta disponibilidad",
-      timestamp: new Date(),
-      estadoNodo: "Escritura Exitosa"
-    });
+    await client.connect();
+    const db = client.db("fittrack");
+    const socios = db.collection("socios");
+    const logFailover = db.collection("failover_pruebas");
 
-    print(`[Log #${contador}] ✅ Registro escrito correctamente en el Replica Set.`);
-    contador++;
+    console.log("Iniciando prueba de failover (lectura + escritura) en rsFitTrack...");
+    console.log("Presioná Ctrl + C para detener la prueba.\n");
 
-    // Pausa de 1 segundo entre iteraciones
-    sleep(1000);
+    async function ciclo() {
+      contador += 1;
+      const hora = new Date().toLocaleTimeString("es-AR", { hour12: false });
 
+      try {
+        // 1. Lectura continua sobre socios
+        const lista = await socios.find().toArray();
+
+        // 2. Escritura continua para comprobar que el Primary acepta cambios
+        const docPrueba = {
+          iteracion: contador,
+          timestamp: new Date().toISOString(),
+          origen: "failover.js"
+        };
+        await logFailover.insertOne(docPrueba);
+
+        console.log(
+          `[${hora}] OK #${contador} -> Lectura: ${lista.length} socios | Escritura registrada (iteración ${contador})`
+        );
+      } catch (err) {
+        console.log(
+          `[${hora}] [${contador}] Cambio de nodo / elección en curso -> ${err.message}`
+        );
+      }
+
+      setTimeout(ciclo, 2000);
+    }
+
+    ciclo();
   } catch (error) {
-    print(`[Log #${contador}] ⚠️ Fallo de escritura detectado durante la reelección: ${error.message}`);
-    // Intento de reconexión automática en el cliente
-    sleep(2000);
+    console.error("Error inicial al conectar con rsFitTrack:", error.message);
   }
 }
 
-print("🏁 Prueba de tolerancia a fallos completada. Verifique el cambio de nodo Primario con rs.status().");
+ejecutarFailover();
+
