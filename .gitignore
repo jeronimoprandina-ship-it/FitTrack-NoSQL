@@ -1,1 +1,21 @@
+# Dependencias de Node.js
+node_modules/
 
+# Carpetas de datos binarios del Replica Set de MongoDB (en la raíz)
+/data/
+db-node1/
+db-node2/
+db-arbiter/
+
+# Logs de MongoDB y del sistema
+logs/
+*.log
+
+# Variables de entorno y credenciales
+.env
+.env.local
+
+# Archivos del sistema operativo y editor
+.DS_Store
+Thumbs.db
+.vscode/
