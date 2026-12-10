@@ -1,29 +1,40 @@
-// 1. Cambiar a la base de datos de administración para crear usuarios
-use admin;
+// Ejecutar en mongosh conectado al nodo primario de rsFitTrack (base admin)
+const adminDb = db.getSiblingDB("admin");
 
-// 2. Crear el Usuario Administrador Global (Control total de la instancia)
-db.createUser({
+// 1. Usuario administrador de base de datos / replica set
+adminDb.createUser({
   user: "admin_fittrack",
-  pwd: passwordPrompt(), // Solicita contraseña segura de forma interactiva
+  pwd: "CambiarPasswordFuerte2026!",
   roles: [
     { role: "userAdminAnyDatabase", db: "admin" },
-    { role: "dbAdminAnyDatabase", db: "admin" },
+    { role: "clusterAdmin", db: "admin" },
     { role: "readWriteAnyDatabase", db: "admin" }
   ]
 });
 
-// 3. Cambiar a la base de datos específica del gimnasio
-use fittrack;
+// 2. Rol de aplicación con permisos acotados a la base fittrack
+const fittrackDb = db.getSiblingDB("fittrack");
 
-// 4. Crear el Usuario Operativo de la Aplicación (Permisos restringidos solo a fittrack)
-db.createUser({
-  user: "fittrack_appuser",
-  pwd: passwordPrompt(), // Solicita contraseña segura de forma interactiva
-  roles: [
-    { role: "readWrite", db: "fittrack" },
-    { role: "dbAdmin", db: "fittrack" }
-  ]
+fittrackDb.createRole({
+  role: "fittrackAppRole",
+  privileges: [
+    {
+      resource: { db: "fittrack", collection: "socios" },
+      actions: ["find", "update", "insert"]
+    },
+    {
+      resource: { db: "fittrack", collection: "accesos_gimnasio" },
+      actions: ["find", "insert"]
+    }
+  ],
+  roles: []
 });
 
-print("✅ Configuración de seguridad y usuarios RBAC generada correctamente para FitTrack.");
-```
+// 3. Usuario operativo para la aplicación / scripts
+fittrackDb.createUser({
+  user: "fittrack_appuser",
+  pwd: "CambiarPasswordApp2026!",
+  roles: [
+    { role: "fittrackAppRole", db: "fittrack" }
+  ]
+});
