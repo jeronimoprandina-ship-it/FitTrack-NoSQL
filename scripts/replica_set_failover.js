@@ -2,57 +2,63 @@
 // FASE 3 - PRUEBA DE FAILOVER Y ALTA DISPONIBILIDAD
 // Base de datos: fittrack | Replica Set: rsFitTrack
 // ============================================================
-
 const { MongoClient } = require("mongodb");
 
-// Reemplazá USUARIO, CLAVE y authSource según tu configuración local
 const uri =
   process.env.FITTRACK_URI ||
-  "mongodb://fittrack_appuser:CLAVE_EJEMPLO@127.0.0.1:27017,127.0.0.1:27018,127.0.0.1:27019/fittrack?replicaSet=rsFitTrack&authSource=fittrack";
+  "mongodb://127.0.0.1:27017,127.0.0.1:27018,127.0.0.1:27019/fittrack?replicaSet=rsFitTrack";
 
-async function ejecutarFailoverFitTrack() {
+function horaActual() {
+  return new Date().toTimeString().split(" ")[0];
+}
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function iniciarFailover() {
   const client = new MongoClient(uri, {
-    serverSelectionTimeoutMS: 5000
+    serverSelectionTimeoutMS: 3000,
+    socketTimeoutMS: 5000,
+    retryWrites: true,
+    retryReads: true,
   });
 
-  let iteracion = 0;
+  let ciclo = 1;
 
   try {
     await client.connect();
+    console.log(`[${horaActual()}] Conectado a rsFitTrack.`);
+
     const db = client.db("fittrack");
+    const socios = db.collection("socios");
     const accesos = db.collection("accesos_gimnasio");
 
-    console.log("Prueba de failover FitTrack iniciada sobre rsFitTrack (Ctrl + C para detener)...\n");
-
-    async function cicloInsercion() {
-      iteracion += 1;
-      const hora = new Date().toLocaleTimeString("es-AR", { hour12: false });
-
+    while (true) {
       try {
+        const sociosAlDia = await socios.countDocuments({ cuotaAlDia: true });
+
         await accesos.insertOne({
-          iteracion,
-          dni: "38451209",
-          socio: "Martín Ezequiel Gómez",
-          sector: "Musculación",
-          estado: "INGRESO_PERMITIDO",
-          registradoEn: new Date().toISOString()
+          tipo: "heartbeat_failover",
+          origen: "failover.js",
+          socios_habilitados: sociosAlDia,
+          fecha: new Date(),
         });
 
-        console.log(`[${hora}] #${iteracion} OK -> Acceso insertado en accesos_gimnasio.`);
-      } catch (error) {
         console.log(
-          `[${hora}] #${iteracion} Esperando elección / reconexión -> ${error.message}`
+          `[${horaActual()}] Ciclo #${ciclo} OK | Socios al dia: ${sociosAlDia} | Registro guardado`
+        );
+        ciclo++;
+      } catch (err) {
+        console.warn(
+          `[${horaActual()}] Failover en curso (${err.message}). Reintentando contra nuevo primario...`
         );
       }
 
-      setTimeout(cicloInsercion, 2000);
+      await sleep(2000);
     }
-
-    cicloInsercion();
-  } catch (error) {
-    console.error("Error de conexión con rsFitTrack:", error.message);
+  } finally {
+    await client.close();
   }
 }
 
-ejecutarFailoverFitTrack();
+iniciarFailover();
 
