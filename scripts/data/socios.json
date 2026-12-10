@@ -1,0 +1,162 @@
+
+    dni: "38451209",
+    nombre_completo: "Martín Ezequiel Gómez",
+    edad: 28,
+    cuotaAlDia: true,
+    membresia_actual: {
+      plan: "Pase Libre Mensual",
+      precio: 28000,
+      fecha_vencimiento: "2027-01-09"
+    },
+    rutina_activa: {
+      nombre: "Hipertrofia Torso / Pierna",
+      dias_semana: 4,
+      objetivo: "Ganancia muscular"
+    }
+  },
+  {
+    dni: "40192834",
+    nombre_completo: "Sofía Belén Rodríguez",
+    edad: 25,
+    cuotaAlDia: true,
+    membresia_actual: {
+      plan: "Full Gym + Funcional",
+      precio: 32000,
+      fecha_vencimiento: "2027-01-12"
+    },
+    rutina_activa: {
+      nombre: "Acondicionamiento y Fuerza",
+      dias_semana: 4,
+      objetivo: "Tonificación y resistencia"
+    }
+  },
+  {
+    dni: "35984122",
+    nombre_completo: "Lucas Nicolás Pereyra",
+    edad: 32,
+    cuotaAlDia: false,
+    membresia_actual: {
+      plan: "Pase 3 Días Semana",
+      precio: 22000,
+      fecha_vencimiento: "2026-11-30"
+    },
+    rutina_activa: {
+      nombre: "Básica Full Body",
+      dias_semana: 3,
+      objetivo: "Adaptación general"
+    }
+  },
+  {
+    dni: "41873650",
+    nombre_completo: "Camila Antonela Sosa",
+    edad: 23,
+    cuotaAlDia: true,
+    membresia_actual: {
+      plan: "Pase Libre Mensual",
+      precio: 28000,
+      fecha_vencimiento: "2027-01-05"
+    },
+    rutina_activa: {
+      nombre: "Glúteos y Tren Inferior",
+      dias_semana: 4,
+      objetivo: "Fuerza localizada"
+    }
+  },
+  {
+    dni: "37219084",
+    nombre_completo: "Diego Alejandro Morales",
+    edad: 30,
+    cuotaAlDia: false,
+    membresia_actual: {
+      plan: "Full Gym + Funcional",
+      precio: 32000,
+      fecha_vencimiento: "2026-11-25"
+    },
+    rutina_activa: {
+      nombre: "Cardio y Definición",
+      dias_semana: 5,
+      objetivo: "Pérdida de grasa"
+    }
+  },
+  {
+    dni: "42650918",
+    nombre_completo: "Valentina Micaela Castro",
+    edad: 22,
+    cuotaAlDia: true,
+    membresia_actual: {
+      plan: "Pase Libre Mensual",
+      precio: 28000,
+      fecha_vencimiento: "2027-01-15"
+    },
+    rutina_activa: {
+      nombre: "Push Pull Legs",
+      dias_semana: 5,
+      objetivo: "Hipertrofia"
+    }
+  },
+  {
+    dni: "34890211",
+    nombre_completo: "Sebastián Gabriel Herrera",
+    edad: 35,
+    cuotaAlDia: true,
+    membresia_actual: {
+      plan: "Pase 3 Días Semana",
+      precio: 22000,
+      fecha_vencimiento: "2027-01-08"
+    },
+    rutina_activa: {
+      nombre: "Movilidad y Fuerza Base",
+      dias_semana: 3,
+      objetivo: "Salud articular y fuerza"
+    }
+  },
+  {
+    dni: "39741562",
+    nombre_completo: "Florencia Agustina Díaz",
+    edad: 26,
+    cuotaAlDia: false,
+    membresia_actual: {
+      plan: "Pase Libre Mensual",
+      precio: 28000,
+      fecha_vencimiento: "2026-12-01"
+    },
+    rutina_activa: {
+      nombre: "Circuito Metabólico",
+      dias_semana: 4,
+      objetivo: "Resistencia cardiovascular"
+    }
+  },
+  {
+    dni: "43108475",
+    nombre_completo: "Tomás Ignacio Benítez",
+    edad: 21,
+    cuotaAlDia: true,
+    membresia_actual: {
+      plan: "Full Gym + Funcional",
+      precio: 32000,
+      fecha_vencimiento: "2027-01-10"
+    },
+    rutina_activa: {
+      nombre: "Fuerza Máxima y Potencia",
+      dias_semana: 4,
+      objetivo: "Rendimiento físico"
+    }
+  },
+  {
+    dni: "36542890",
+    nombre_completo: "Julieta Rocío Fernández",
+    edad: 29,
+    cuotaAlDia: true,
+    membresia_actual: {
+      plan: "Pase Libre Mensual",
+      precio: 28000,
+      fecha_vencimiento: "2027-01-18"
+    },
+    rutina_activa: {
+      nombre: "Rutina Mixta Fuerza + Cardio",
+      dias_semana: 4,
+      objetivo: "Mantenimiento y estado físico"
+    }
+  }
+
+ 
