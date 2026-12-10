@@ -1,48 +1,50 @@
+// ============================================================
+// FASE 2 - CONSULTAS MQL (5 LECTURA + 3 ESCRITURA)
+// Proyecto: FitTrack | Base de datos: fittrack | Colección: socios
+// ============================================================
 
-// BASE DE DATOS III - FASE 2: CONSULTAS MQL (FitTrack)
+use("fittrack");
 
-// Selección de la base de datos
-use fittrack;
-
-// PASO 3: CONSULTAS DE LECTURA CRÍTICAS (READ)
-
-// 1. Consulta de filtrado básico por coincidencia exacta
-// Problema de negocio: Listar a todos los socios activos que tienen su cuota al día.
+// 1. Coincidencia exacta: listar socios que tienen la cuota al día
 db.socios.find({ cuotaAlDia: true });
 
-// 2. Consulta con operador de comparación ($gt)
-// Problema de negocio: Identificar socios mayores de 25 años para campañas de entrenamiento.
-db.socios.find({ edad: { $gt: 25 } });
+// 2. Operador de comparación ($gt): socios mayores de 28 años
+db.socios.find({ edad: { $gt: 28 } });
 
-// 3. Consulta en objetos anidados con Notación de Punto (Dot Notation)
-// Problema de negocio: Buscar la información de un socio por su correo electrónico de contacto.
-db.socios.find({ "contacto.email": "sofia@gmail.com" });
+// 3. Notación de punto (propiedad anidada): socios con membresía de precio >= 30000
+db.socios.find({ "membresia_actual.precio": { $gte: 30000 } });
 
-// 4. Consulta con proyección específica (Exclusión de _id)
-// Problema de negocio: Generar un reporte con nombre, plan y edad sin exponer _id ni datos privados.
-db.socios.find({}, { _id: 0, nombre: 1, plan: 1, edad: 1 });
-
-// 5. Consulta sobre arreglos ($all)
-// Problema de negocio: Obtener los socios que asisten simultáneamente a Crossfit y Spinning.
-db.socios.find({ actividades: { $all: ["Crossfit", "Spinning"] } });
-
-// PASO 4: ACTUALIZACIONES Y ELIMINACIONES ATÓMICAS (UPDATE & DELETE)
-
-// 1. Actualización con $set (modificar campo y agregar nueva propiedad)
-// Problema de negocio: Registrar el pago de cuota de Mateo Fernández y guardar la fecha.
-db.socios.updateOne(
-  { nombre: "Mateo Fernández" },
-  { $set: { cuotaAlDia: true, fechaUltimoPago: "2026-09-20" } }
+// 4. Proyección excluyendo _id: listado liviano para recepción
+db.socios.find(
+  {},
+  { _id: 0, dni: 1, nombre_completo: 1, cuotaAlDia: 1 }
 );
 
-// 2. Actualización atómica con $inc (Incrementar contador)
-// Problema de negocio: Incrementar en +1 las asistencias mensuales del socio Lucas Gómez.
+// 5. Filtro sobre arreglo ($all): socios que entrenan "fuerza" y "cardio"
+db.socios.find({ etiquetas: { $all: ["fuerza", "cardio"] } });
+
+// ---------------- ESCRITURA (3) ----------------
+
+// 6. Actualización con $set: regulariza cuota/vencimiento y agrega campo nuevo
 db.socios.updateOne(
-  { nombre: "Lucas Gómez" },
-  { $inc: { visitasMes: 1 } }
+  { dni: "35984122" },
+  {
+    $set: {
+      cuotaAlDia: true,
+      "membresia_actual.fecha_vencimiento": "2027-01-09",
+      ultimo_control_recepcion: "2026-12-09"
+    }
+  }
 );
 
-// 3. Eliminación segura con criterio estricto (deleteOne)
-// Problema de negocio: Dar de baja el registro de prueba no confirmado de Martina Díaz.
-db.socios.deleteOne({ nombre: "Martina Díaz", plan: "Prueba" });
+// 7. Actualización atómica con $inc: suma 1 día semanal a la rutina activa
+db.socios.updateOne(
+  { dni: "35984122" },
+  { $inc: { "rutina_activa.dias_semana": 1 } }
+);
+
+// 8. Eliminación segura: verifica con countDocuments y elimina con deleteOne
+db.socios.countDocuments({ dni: "99999999" });
+db.socios.deleteOne({ dni: "99999999" });
+
 
