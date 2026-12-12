@@ -92,24 +92,24 @@ Documentos anidados (membresia_actual y rutina_activa dentro de socios): se anid
 
 Referencias por dni (entre accesos_gimnasio y socios): se referencian porque el historial de ingresos crece de manera ilimitada con cada visita y se consulta de forma independiente por rango de fechas, estado o socio (patrón de acceso: listar accesos recientes o filtrar el historial de visitas de un socio).
 
-3. Cambios en el modelo
+## 3. Cambios en el modelo
 
 En la integración entre la Fase 1 y las Fases 2 y 3 se estandarizaron los campos operativos en socios (cuotaAlDia, cantidad_accesos, ultimo_acceso, membresia_actual y rutina_activa), se consolidó la referencia por dni en accesos_gimnasio y se incorporó la colección logs_molinete para registrar los ciclos operativos durante las pruebas de continuidad y failover.
 
-4. Arquitectura
+## 4. Arquitectura
 
 La arquitectura conecta la aplicación y herramientas de operación (mongosh, scripts en Node.js y MongoDB Compass) contra el Replica Set rsFitTrack, integrado por tres nodos (PRIMARY, SECONDARY y ARBITER) con rutas relativas locales (./data/..., ./logs/...), autenticación interna mediante ./config/keyfile y control de acceso obligatorio (authorization: enabled).
 <img width="864" height="1152" alt="diagrama de arquitectura" src="https://github.com/user-attachments/assets/59f93bdd-97cc-425a-8ed7-16f1cc41b268" />
 
 
 
-5. Puesta en marcha
+## 5. Puesta en marcha
 
 Pasos para levantar el entorno completo desde cero (manteniendo config/keyfile, data/, logs/, node_modules/ y .env excluidos en .gitignore):
 
-Levantar los nodos del Replica Set (rsFitTrack): Iniciar los tres procesos mongod usando la configuración base de config/mongod.conf (ajustando puerto y dbPath relativo en ./data/ para cada nodo, con authorization: enabled y el keyFile generado localmente en ./config/keyfile).
+1. **Levantar los nodos del Replica Set (rsFitTrack): Iniciar los tres procesos mongod usando la configuración base de config/mongod.conf (ajustando puerto y dbPath relativo en ./data/ para cada nodo, con authorization: enabled y el keyFile generado localmente en ./config/keyfile).
 
-Inicializar el Replica Set: Conectarse al nodo principal con mongosh y ejecutar rs.initiate() agregando el nodo Primario (27017), el Secundario (27018) y el Árbitro (27019):
+2. **Inicializar el Replica Set: Conectarse al nodo principal con mongosh y ejecutar rs.initiate() agregando el nodo Primario (27017), el Secundario (27018) y el Árbitro (27019):
 
 rs.initiate({
   _id: "rsFitTrack",
@@ -121,7 +121,7 @@ rs.initiate({
 })
 
 
-Crear los usuarios (RBAC):
+3. **Crear los usuarios (RBAC):
 
 Usuario administrador (fittrack_admin con rol root en la base admin).
 
@@ -140,13 +140,13 @@ db.getSiblingDB("fittrack").createUser({
 })
 
 
-Cargar los datos iniciales (sembrado):
+4. **Cargar los datos iniciales (sembrado):
 
 mongoimport --uri="mongodb://fittrack_app:<PASSWORD_APP>@127.0.0.1:27017,127.0.0.1:27018,127.0.0.1:27019/fittrack?replicaSet=rsFitTrack&authSource=fittrack" --collection=socios --file=scripts/data/socios.json --jsonArray
 mongoimport --uri="mongodb://fittrack_app:<PASSWORD_APP>@127.0.0.1:27017,127.0.0.1:27018,127.0.0.1:27019/fittrack?replicaSet=rsFitTrack&authSource=fittrack" --collection=accesos_gimnasio --file=scripts/data/accesos_gimnasio.json --jsonArray
 
 
-6. Consultas MQL
+## 6. Consultas MQL
 
 Las 8 consultas siguientes están comentadas en scripts/consultas.js y se ejecutan sobre fittrack utilizando el usuario fittrack_app.
 
