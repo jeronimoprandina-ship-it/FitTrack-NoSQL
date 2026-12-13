@@ -1,50 +1,52 @@
-// ============================================================
-// FASE 2 - CONSULTAS MQL (5 LECTURA + 3 ESCRITURA)
-// Proyecto: FitTrack | Base de datos: fittrack | Colección: socios
-// ============================================================
+// =========================================================
+// FITTRACK - CONSULTAS MQL (READ & ESCRITURA)
+// Base de datos: fittrack | Usuario: fittrack_app
+// =========================================================
 
 use("fittrack");
 
-// 1. Coincidencia exacta: listar socios que tienen la cuota al día
+// --- LECTURA 1: Coincidencia exacta (socios con cuota al día) ---
 db.socios.find({ cuotaAlDia: true });
 
-// 2. Operador de comparación ($gt): socios mayores de 28 años
-db.socios.find({ edad: { $gt: 28 } });
+// --- LECTURA 2: Operadores de comparación ($gte, $in) ---
+db.socios.find({
+  cantidad_accesos: { $gte: 1 },
+  "membresia_actual.plan": { $in: ["Pase Libre Mensual", "Musculacion Mensual"] }
+});
 
-// 3. Notación de punto (propiedad anidada): socios con membresía de precio >= 30000
-db.socios.find({ "membresia_actual.precio": { $gte: 30000 } });
+// --- LECTURA 3: Propiedades anidadas con notación de punto ---
+db.socios.find({ "rutina_activa.objetivo": "Ganancia muscular" });
 
-// 4. Proyección excluyendo _id: listado liviano para recepción
+// --- LECTURA 4: Proyección excluyendo explícitamente _id ---
 db.socios.find(
   {},
   { _id: 0, dni: 1, nombre_completo: 1, cuotaAlDia: 1 }
 );
 
-// 5. Filtro sobre arreglo ($all): socios que entrenan "fuerza" y "cardio"
-db.socios.find({ etiquetas: { $all: ["fuerza", "cardio"] } });
+// --- LECTURA 5: Filtro sobre subdocumento / frecuencia de entrenamiento ($gte) ---
+db.socios.find({
+  "rutina_activa.dias_semana": { $gte: 3 }
+});
 
-// ---------------- ESCRITURA (3) ----------------
-
-// 6. Actualización con $set: regulariza cuota/vencimiento y agrega campo nuevo
+// --- ESCRITURA 1: Actualización con $set (modificar campo y agregar propiedad) ---
 db.socios.updateOne(
-  { dni: "35984122" },
+  { dni: "38451209" },
   {
     $set: {
-      cuotaAlDia: true,
-      "membresia_actual.fecha_vencimiento": "2027-01-09",
-      ultimo_control_recepcion: "2026-12-09"
+      "membresia_actual.plan": "Pase Libre Mensual",
+      ultima_revision_plan: "2026-12-11"
     }
   }
 );
 
-// 7. Actualización atómica con $inc: suma 1 día semanal a la rutina activa
+// --- ESCRITURA 2: Actualización atómica con $inc ---
 db.socios.updateOne(
-  { dni: "35984122" },
-  { $inc: { "rutina_activa.dias_semana": 1 } }
+  { dni: "38451209" },
+  { $inc: { cantidad_accesos: 1 } }
 );
 
-// 8. Eliminación segura: verifica con countDocuments y elimina con deleteOne
-db.socios.countDocuments({ dni: "99999999" });
-db.socios.deleteOne({ dni: "99999999" });
+// --- ESCRITURA 3: Eliminación segura (deleteOne) verificada previamente ---
+db.accesos_gimnasio.countDocuments({ dni: "99999999", estado: "PRUEBA_TECNICA" });
+db.accesos_gimnasio.deleteOne({ dni: "99999999", estado: "PRUEBA_TECNICA" });
 
 
