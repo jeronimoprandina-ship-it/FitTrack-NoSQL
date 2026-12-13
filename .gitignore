@@ -1,1 +1,23 @@
+# Dependencias de Node.js
+node_modules/
+package-lock.json
 
+# Clave secreta del Replica Set y archivos sensibles
+config/keyfile
+config/keyfile.txt
+*.key
+*.pem
+.env
+.env.*
+
+# Datos de MongoDB (nodos y árbitro) y logs
+data/db-arbiter/
+data/db-node1/
+data/db-node2/
+data/logs/
+*.log
+*.pid
+
+# Archivos temporales y de sistema
+.DS_Store
+Thumbs.db
