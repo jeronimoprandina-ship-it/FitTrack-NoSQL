@@ -224,6 +224,8 @@ El script `scripts/failover.js` se conecta al Replica Set `rsFitTrack`, consulta
 1. **Inserción continua activa:** `iniciarFailover()` inserta ciclos en `logs_molinete` con el nodo original en rol `PRIMARY`.
 2. **Caída del `PRIMARY`:** al detener el proceso del nodo `PRIMARY`, el script captura el error transitorio y reintenta mientras el `SECONDARY` y el `ARBITER` eligen un nuevo primario por mayoría.
 
+![image alt](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/28987098ff52cb2302373d005997729a4473e62e/docs/img/img-fase-3/failover.js.png)
+
 ## 8. Transacción ACID
 
 El script `scripts/transaccion.js` implementa el ingreso de un socio dentro de `session.withTransaction()`: verifica que el socio exista y tenga `cuotaAlDia: true`, actualiza `ultimo_acceso` y `cantidad_accesos` en `socios` e inserta el registro en `accesos_gimnasio`. Ante cualquier incumplimiento (como cuota vencida), lanza una excepción y revierte toda la operación (`ABORT`).
