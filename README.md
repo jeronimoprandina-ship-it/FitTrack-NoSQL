@@ -162,6 +162,7 @@ Filtra por igualdad exacta `{ cuotaAlDia: true }` para listar los socios habilit
 ### Lectura 2 — Operador de comparación (`$gte`, `$in`)
 
 - **Problema de negocio:** Identificar socios con al menos 1 acceso registrado (`cantidad_accesos >= 1`) dentro de determinados planes de membresía (`"Pase Libre Mensual"` o `"Musculacion Mensual"`).
+  ![image alt](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/3641ad14f46918e1ce713b00debe3ad00c4673c4/docs/img/img-fase-2/Consulta%202.png)
 
 Combina comparación numérica (`$gte: 1`) y pertenencia a conjunto (`$in`) sobre `membresia_actual.plan`.
 
