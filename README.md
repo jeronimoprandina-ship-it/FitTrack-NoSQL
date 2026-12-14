@@ -178,7 +178,7 @@ Accede a campos dentro del subdocumento `rutina_activa` mediante notación de pu
 ### Lectura 4 — Proyección excluyendo explícitamente `_id`
 
 - **Problema de negocio:** Obtener un listado liviano para recepción con DNI, nombre completo y estado de cuota sin exponer el `_id` interno.
-
+![image alt](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/f3ff7ed70f9e1596da207304c9f884d961808469/docs/img/img-fase-2/consulta%204.png)
 
 Devuelve únicamente los campos solicitados excluyendo `_id` explícitamente.
 
