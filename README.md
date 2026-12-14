@@ -155,4 +155,12 @@ Las 8 consultas siguientes están en `scripts/consultas.js` y se ejecutan sobre 
 ### Lectura 1 — Coincidencia exacta
 
 - **Problema de negocio:** Obtener los socios que tienen la cuota al día para verificar habilitación general de ingreso.
-https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/f354f962d4fbb242dd870af67438b42003479b00/docs/img/img-fase-2/consulta%201%20.png
+![image alt]
+(https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/f354f962d4fbb242dd870af67438b42003479b00/docs/img/img-fase-2/consulta%201%20.png)
+
+Filtra por igualdad exacta `{ cuotaAlDia: true }` para listar los socios habilitados.
+
+### Lectura 2 — Operador de comparación (`$gte`, `$in`)
+
+- **Problema de negocio:** Identificar socios con al menos 1 acceso registrado (`cantidad_accesos >= 1`) dentro de determinados planes de membresía (`"Pase Libre Mensual"` o `"Musculacion Mensual"`).
+
