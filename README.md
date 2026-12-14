@@ -155,6 +155,7 @@ Las 8 consultas siguientes están en `scripts/consultas.js` y se ejecutan sobre 
 ### Lectura 1 — Coincidencia exacta
 
 - **Problema de negocio:** Obtener los socios que tienen la cuota al día para verificar habilitación general de ingreso.
+
 ![image alt](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/f354f962d4fbb242dd870af67438b42003479b00/docs/img/img-fase-2/consulta%201%20.png)
 
 Filtra por igualdad exacta `{ cuotaAlDia: true }` para listar los socios habilitados.
@@ -163,7 +164,7 @@ Filtra por igualdad exacta `{ cuotaAlDia: true }` para listar los socios habilit
 
 - **Problema de negocio:** Identificar socios con al menos 1 acceso registrado (`cantidad_accesos >= 1`) dentro de determinados planes de membresía (`"Pase Libre Mensual"` o `"Musculacion Mensual"`).
 
-   ![image alt](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/3641ad14f46918e1ce713b00debe3ad00c4673c4/docs/img/img-fase-2/Consulta%202.png)
+![image alt](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/3641ad14f46918e1ce713b00debe3ad00c4673c4/docs/img/img-fase-2/Consulta%202.png)
 
 Combina comparación numérica (`$gte: 1`) y pertenencia a conjunto (`$in`) sobre `membresia_actual.plan`.
 
@@ -193,9 +194,7 @@ Devuelve únicamente los campos solicitados excluyendo `_id` explícitamente.
 
 ### Escritura 1 — Actualización con `$set` (modificar campo existente y agregar propiedad nueva)
 
-- **Problema de negocio:** Actualizar el plan de un socio y agregar una marca de fecha de revisión (`ultima_revision_plan`).
-
-![image alt](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/2809574e790b49f1797c4e234e537d08facbcbb1/docs/img/img-fase-2/consulta%206.png)
+- **Problema de negocio:** Actualizar el plan de un socio y agregar una marca de fecha
 
 Actualiza un campo existente y agrega una nueva propiedad sin reemplazar el resto del documento.
 
@@ -203,6 +202,7 @@ Actualiza un campo existente y agrega una nueva propiedad sin reemplazar el rest
 
 - **Problema de negocio:** Incrementar de forma atómica el contador `cantidad_accesos` del socio ante un nuevo ingreso.
 
+![image alt](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/2809574e790b49f1797c4e234e537d08facbcbb1/docs/img/img-fase-2/consulta%206.png)
 
 Incrementa de manera atómica en `1` el campo numérico `cantidad_accesos`.
 
