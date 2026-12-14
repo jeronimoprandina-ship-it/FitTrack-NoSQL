@@ -237,7 +237,7 @@ Con los tres nodos operativos y un socio con cuota al día, se confirma el incre
 
 Al ejecutar la transacción con un socio con cuota vencida (`cuotaAlDia: false`), se revierte la operación (`ABORT`) y ambas colecciones quedan sin cambios parciales.
 
----
+![image alt](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/74e4b886da0c5bb29dec60365134075547eaf2b4/docs/img/img-fase-3/transaccion.js.png)
 
 ## 9. Reporte de seguridad
 
