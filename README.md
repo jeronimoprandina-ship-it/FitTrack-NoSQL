@@ -163,3 +163,9 @@ Filtra por igualdad exacta `{ cuotaAlDia: true }` para listar los socios habilit
 
 - **Problema de negocio:** Identificar socios con al menos 1 acceso registrado (`cantidad_accesos >= 1`) dentro de determinados planes de membresía (`"Pase Libre Mensual"` o `"Musculacion Mensual"`).
 
+Combina comparación numérica (`$gte: 1`) y pertenencia a conjunto (`$in`) sobre `membresia_actual.plan`.
+
+### Lectura 3 — Propiedades anidadas con notación de punto
+
+- **Problema de negocio:** Listar los socios cuya rutina activa tiene como objetivo `"Ganancia muscular"`.
+
