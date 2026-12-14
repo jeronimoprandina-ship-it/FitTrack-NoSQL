@@ -155,3 +155,4 @@ Las 8 consultas siguientes están en `scripts/consultas.js` y se ejecutan sobre 
 ### Lectura 1 — Coincidencia exacta
 
 - **Problema de negocio:** Obtener los socios que tienen la cuota al día para verificar habilitación general de ingreso.
+https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/f354f962d4fbb242dd870af67438b42003479b00/docs/img/img-fase-2/consulta%201%20.png
