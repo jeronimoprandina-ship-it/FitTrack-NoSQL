@@ -252,6 +252,7 @@ Con esta configuración, la base de datos exige estrictamente una conexión aute
 
 - **Rechazo sin credenciales:** Al intentar conectarse o consultar sin usuario y contraseña, MongoDB rechaza la operación (por ejemplo, devolviendo `Command find requires authentication`).
 
+![image alt](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/29c8c2287554a002ef7e01c623c400c1266a48bf/docs/img/img-fase-3/reporte%20de%20seguridad%201.png)
 
 
 - **Conexión autenticada:** Al conectarse con `fittrack_app` y `authSource=fittrack` (o `fittrack_admin` con `authSource=admin`) sobre `rsFitTrack`, el acceso a las colecciones de `fittrack` se realiza con normalidad.
