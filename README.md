@@ -195,7 +195,7 @@ Devuelve únicamente los campos solicitados excluyendo `_id` explícitamente.
 
 - **Problema de negocio:** Actualizar el plan de un socio y agregar una marca de fecha de revisión (`ultima_revision_plan`).
 
-
+![image alt](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/2809574e790b49f1797c4e234e537d08facbcbb1/docs/img/img-fase-2/consulta%206.png)
 
 Actualiza un campo existente y agrega una nueva propiedad sin reemplazar el resto del documento.
 
