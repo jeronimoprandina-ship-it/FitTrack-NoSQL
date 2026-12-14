@@ -101,4 +101,4 @@ En la integración entre la Fase 1 y las Fases 2 y 3 se estandarizaron los campo
 ## 4. Arquitectura
 
 La arquitectura conecta la aplicación y herramientas de operación (`mongosh`, scripts en Node.js y MongoDB Compass) contra el Replica Set **`rsFitTrack`**, integrado por tres nodos (`PRIMARY` en `27017`, `SECONDARY` en `27018` y `ARBITER` en `27019`) con rutas relativas locales (`./data/...`, `./logs/...`), autenticación interna mediante `./config/keyfile` y control de acceso obligatorio (`authorization: enabled`).
-
+![image alta](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/217c587f25c57b8a4cffdc560b5111c035746206/docs/img/img-fase-3/diagrama%20de%20arquitectura.jpeg)
