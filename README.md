@@ -168,5 +168,5 @@ Combina comparación numérica (`$gte: 1`) y pertenencia a conjunto (`$in`) sobr
 
 ### Lectura 3 — Propiedades anidadas con notación de punto
 
-- **Problema de negocio:** Listar los socios cuya rutina activa tiene como objetivo `"Ganancia muscular"`.
-
+- **Problema de negocio:** Listar los socios cuya rutina activa tiene como objetivo `"Tonificacion y Resistencia"`.
+![image alt](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/712fff7d1016050bd9382b6824f7cd3e8dc4db16/docs/img/img-fase-2/Consulta%203.png)
