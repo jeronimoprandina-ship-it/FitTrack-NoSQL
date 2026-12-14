@@ -210,6 +210,7 @@ Incrementa de manera atómica en `1` el campo numérico `cantidad_accesos`.
 
 - **Problema de negocio:** Eliminar un registro técnico de prueba identificado de forma inequívoca tras verificarlo previamente con `countDocuments`.
 
+![image alt](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/4faa5fea090e194c36d7aef3800a480d470d6964/docs/img/img-fase-2/consulta%207.png)
 
 Verifica primero con `countDocuments` la coincidencia exacta y luego ejecuta `deleteOne` con filtro estricto.
 
