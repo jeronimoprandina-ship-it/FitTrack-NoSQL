@@ -102,3 +102,56 @@ En la integración entre la Fase 1 y las Fases 2 y 3 se estandarizaron los campo
 
 La arquitectura conecta la aplicación y herramientas de operación (`mongosh`, scripts en Node.js y MongoDB Compass) contra el Replica Set **`rsFitTrack`**, integrado por tres nodos (`PRIMARY` en `27017`, `SECONDARY` en `27018` y `ARBITER` en `27019`) con rutas relativas locales (`./data/...`, `./logs/...`), autenticación interna mediante `./config/keyfile` y control de acceso obligatorio (`authorization: enabled`).
 ![image alta](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/217c587f25c57b8a4cffdc560b5111c035746206/docs/img/img-fase-3/diagrama%20de%20arquitectura.jpeg)
+> **Explicación:** Conexión de Node.js, `mongosh` y Compass al Replica Set `rsFitTrack` con **Nodo 1 (`27017` Primario)**, **Nodo 2 (`27018` Secundario)** vía replicación *oplog* y **Nodo 3 (`27019` Árbitro)** para voto/quórum, sincronizados por latidos/votos (*heartbeats*) y protegidos con `./config/keyfile` y autorización habilitada.
+
+## 5. Puesta en marcha
+1. **Levantar los nodos del Replica Set (`rsFitTrack`):** Iniciar los tres procesos `mongod` usando la configuración base de `config/mongod.conf` (ajustando puerto y `dbPath` relativo en `./data/` para cada nodo, con `authorization: enabled` y el `keyFile` generado localmente en `./config/keyfile`).
+
+2. **Inicializar el Replica Set:** Conectarse al nodo principal con `mongosh` y ejecutar `rs.initiate()` agregando el nodo Primario (`27017`), el Secundario (`27018`) y el Árbitro (`27019`):
+
+```javascript
+rs.initiate({
+  _id: "rsFitTrack",
+  members: [
+    { _id: 0, host: "127.0.0.1:27017" },
+    { _id: 1, host: "127.0.0.1:27018" },
+    { _id: 2, host: "127.0.0.1:27019", arbiterOnly: true }
+  ]
+})
+```
+
+3. **Crear los usuarios (RBAC):**
+
+- Usuario administrador (`fittrack_admin` con rol `root` en la base `admin`).
+- Usuario de aplicación con privilegios mínimos (`fittrack_app` con rol `readWrite` sobre la base de datos `fittrack`).
+
+```javascript
+db.getSiblingDB("admin").createUser({
+  user: "fittrack_admin",
+  pwd: "<PASSWORD_ADMIN>",
+  roles: [{ role: "root", db: "admin" }]
+})
+
+db.getSiblingDB("fittrack").createUser({
+  user: "fittrack_app",
+  pwd: "<PASSWORD_APP>",
+  roles: [{ role: "readWrite", db: "fittrack" }]
+})
+```
+
+4. **Cargar los datos iniciales (sembrado):**
+
+```cmd
+mongoimport --uri="mongodb://fittrack_app:<PASSWORD_APP>@127.0.0.1:27017,127.0.0.1:27018,127.0.0.1:27019/fittrack?replicaSet=rsFitTrack&authSource=fittrack" --collection=socios --file=scripts/data/socios.json --jsonArray
+mongoimport --uri="mongodb://fittrack_app:<PASSWORD_APP>@127.0.0.1:27017,127.0.0.1:27018,127.0.0.1:27019/fittrack?replicaSet=rsFitTrack&authSource=fittrack" --collection=accesos_gimnasio --file=scripts/data/accesos_gimnasio.json --jsonArray
+```
+
+---
+
+## 6. Consultas MQL
+
+Las 8 consultas siguientes están en `scripts/consultas.js` y se ejecutan sobre `fittrack` utilizando el usuario `fittrack_app`, ajustadas a los campos y valores reales de las colecciones `socios` y `accesos_gimnasio`.
+
+### Lectura 1 — Coincidencia exacta
+
+- **Problema de negocio:** Obtener los socios que tienen la cuota al día para verificar habilitación general de ingreso.
