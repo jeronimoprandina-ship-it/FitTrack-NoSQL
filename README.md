@@ -178,6 +178,7 @@ Accede a campos dentro del subdocumento `rutina_activa` mediante notación de pu
 ### Lectura 4 — Proyección excluyendo explícitamente `_id`
 
 - **Problema de negocio:** Obtener un listado liviano para recepción con DNI, nombre completo y estado de cuota sin exponer el `_id` interno.
+
 ![image alt](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/f3ff7ed70f9e1596da207304c9f884d961808469/docs/img/img-fase-2/consulta%204.png)
 
 Devuelve únicamente los campos solicitados excluyendo `_id` explícitamente.
@@ -186,7 +187,9 @@ Devuelve únicamente los campos solicitados excluyendo `_id` explícitamente.
 
 - **Problema de negocio:** Encontrar socios cuya rutina activa contemple 3 o más días de entrenamiento por semana (`rutina_activa.dias_semana >= 3`).
 
-  Filtra directamente sobre `rutina_activa.dias_semana` según la estructura real de los documentos en `socios`.
+![image alt](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/d8e7357c9b2cbb7536055dd7278741ca55ef66a0/docs/img/img-fase-2/consulta%205.png)
+
+   Filtra directamente sobre `rutina_activa.dias_semana` según la estructura real de los documentos en `socios`.
 
 ### Escritura 1 — Actualización con `$set` (modificar campo existente y agregar propiedad nueva)
 
