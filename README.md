@@ -162,11 +162,102 @@ Filtra por igualdad exacta `{ cuotaAlDia: true }` para listar los socios habilit
 ### Lectura 2 — Operador de comparación (`$gte`, `$in`)
 
 - **Problema de negocio:** Identificar socios con al menos 1 acceso registrado (`cantidad_accesos >= 1`) dentro de determinados planes de membresía (`"Pase Libre Mensual"` o `"Musculacion Mensual"`).
-  ![image alt](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/3641ad14f46918e1ce713b00debe3ad00c4673c4/docs/img/img-fase-2/Consulta%202.png)
+
+   ![image alt](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/3641ad14f46918e1ce713b00debe3ad00c4673c4/docs/img/img-fase-2/Consulta%202.png)
 
 Combina comparación numérica (`$gte: 1`) y pertenencia a conjunto (`$in`) sobre `membresia_actual.plan`.
 
 ### Lectura 3 — Propiedades anidadas con notación de punto
 
 - **Problema de negocio:** Listar los socios cuya rutina activa tiene como objetivo `"Tonificacion y Resistencia"`.
+
 ![image alt](https://github.com/jeronimoprandina-ship-it/FitTrack-NoSQL/blob/712fff7d1016050bd9382b6824f7cd3e8dc4db16/docs/img/img-fase-2/Consulta%203.png)
+
+Accede a campos dentro del subdocumento `rutina_activa` mediante notación de punto.
+
+### Lectura 4 — Proyección excluyendo explícitamente `_id`
+
+- **Problema de negocio:** Obtener un listado liviano para recepción con DNI, nombre completo y estado de cuota sin exponer el `_id` interno.
+
+
+Devuelve únicamente los campos solicitados excluyendo `_id` explícitamente.
+
+### Lectura 5 — Filtro sobre subdocumento / frecuencia de entrenamiento (`$gte`)
+
+- **Problema de negocio:** Encontrar socios cuya rutina activa contemple 3 o más días de entrenamiento por semana (`rutina_activa.dias_semana >= 3`).
+
+  Filtra directamente sobre `rutina_activa.dias_semana` según la estructura real de los documentos en `socios`.
+
+### Escritura 1 — Actualización con `$set` (modificar campo existente y agregar propiedad nueva)
+
+- **Problema de negocio:** Actualizar el plan de un socio y agregar una marca de fecha de revisión (`ultima_revision_plan`).
+
+
+
+Actualiza un campo existente y agrega una nueva propiedad sin reemplazar el resto del documento.
+
+### Escritura 2 — Actualización atómica con `$inc`
+
+- **Problema de negocio:** Incrementar de forma atómica el contador `cantidad_accesos` del socio ante un nuevo ingreso.
+
+
+Incrementa de manera atómica en `1` el campo numérico `cantidad_accesos`.
+
+### Escritura 3 — Eliminación segura (`deleteOne`) verificada previamente
+
+- **Problema de negocio:** Eliminar un registro técnico de prueba identificado de forma inequívoca tras verificarlo previamente con `countDocuments`.
+
+
+Verifica primero con `countDocuments` la coincidencia exacta y luego ejecuta `deleteOne` con filtro estricto.
+
+---
+
+## 7. Bitácora del failover
+
+El script `scripts/failover.js` se conecta al Replica Set `rsFitTrack`, consulta la cantidad de socios habilitados (`cuotaAlDia: true`) e inserta registros operativos en `logs_molinete` cada 2 segundos mientras se detiene el nodo `PRIMARY` para observar la elección automática.
+### Paso a paso de la caída y elección
+
+1. **Inserción continua activa:** `iniciarFailover()` inserta ciclos en `logs_molinete` con el nodo original en rol `PRIMARY`.
+2. **Caída del `PRIMARY`:** al detener el proceso del nodo `PRIMARY`, el script captura el error transitorio y reintenta mientras el `SECONDARY` y el `ARBITER` eligen un nuevo primario por mayoría.
+
+## 8. Transacción ACID
+
+El script `scripts/transaccion.js` implementa el ingreso de un socio dentro de `session.withTransaction()`: verifica que el socio exista y tenga `cuotaAlDia: true`, actualiza `ultimo_acceso` y `cantidad_accesos` en `socios` e inserta el registro en `accesos_gimnasio`. Ante cualquier incumplimiento (como cuota vencida), lanza una excepción y revierte toda la operación (`ABORT`).
+### Escenario de éxito (`COMMIT` — socio con `cuotaAlDia: true`)
+
+Con los tres nodos operativos y un socio con cuota al día, se confirma el incremento de `cantidad_accesos` en `socios` y la creación del documento en `accesos_gimnasio` en forma atómica.
+
+### Escenario de fallo (`ABORT` — socio con `cuotaAlDia: false`)
+
+Al ejecutar la transacción con un socio con cuota vencida (`cuotaAlDia: false`), se revierte la operación (`ABORT`) y ambas colecciones quedan sin cambios parciales.
+
+---
+
+## 9. Reporte de seguridad
+
+Históricamente, muchas bases de datos NoSQL sufrieron vulnerabilidades masivas debido a que los puertos quedaban expuestos a internet sin mecanismos de autenticación por defecto. Para blindar la infraestructura de **FitTrack**, se aplicó una estrategia de seguridad en dos capas sobre el Replica Set **`rsFitTrack`**:
+
+- **Control de Acceso Basado en Roles (RBAC):** Se desactivó el acceso anónimo (`authorization: enabled`) y se creó un usuario administrador (`fittrack_admin` asignado al rol `root` en `admin`) únicamente para tareas administrativas, junto con un usuario de aplicación con privilegios restringidos (`fittrack_app` con rol `readWrite` sobre `fittrack`) aplicando el principio de mínimo privilegio.
+- **Autenticación Interna (Keyfile):** Al tratarse de un Replica Set de tres nodos (`27017` primario, `27018` secundario y `27019` árbitro), se configuró un archivo de clave compartida (`./config/keyfile`, excluido del repositorio mediante `.gitignore`) en los procesos `mongod`. Esto garantiza que los nodos del clúster se autentiquen mutuamente y rechacen cualquier nodo no autorizado.
+
+Con esta configuración, la base de datos exige estrictamente una conexión autenticada (`authSource=fittrack` para `fittrack_app` o `authSource=admin` para `fittrack_admin`), bloqueando los intentos sin credenciales como el error `Command find requires authentication`.
+
+### Evidencia de conexión segura y rechazo anónimo
+
+- **Rechazo sin credenciales:** Al intentar conectarse o consultar sin usuario y contraseña, MongoDB rechaza la operación (por ejemplo, devolviendo `Command find requires authentication`).
+
+
+
+- **Conexión autenticada:** Al conectarse con `fittrack_app` y `authSource=fittrack` (o `fittrack_admin` con `authSource=admin`) sobre `rsFitTrack`, el acceso a las colecciones de `fittrack` se realiza con normalidad.
+
+
+---
+
+## 10. Conclusiones
+
+A lo largo de las tres fases se consolidó un entorno completo de base de datos NoSQL en producción local: desde el diseño flexible de documentos y consultas MQL en `fittrack`, hasta la configuración de un Replica Set (`rsFitTrack`) con failover automático, transacciones ACID con rollback y seguridad en dos capas (RBAC y `keyFile`).
+
+Como mejoras para una próxima versión del sistema se plantean:
+
+- Incorporar índices únicos en `dni` dentro de `socios` e índices compuestos en `accesos_gimnasio` para acelerar búsquedas por socio y fecha.
+- Automatizar respaldos periódicos y centralizar la configuración de conexión en variables de entorno (`FITTRACK_URI`).
